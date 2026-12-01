@@ -209,3 +209,70 @@ button.icon:hover { color: var(--text); }
   .notes-list { width: auto; max-height: 240px; }
   .note-editor { min-height: 360px; }
 }
+
+/* ---------- календар ---------- */
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.cal-head h1 { margin: 0; }
+.cal-nav { display: flex; gap: 6px; }
+.cal-nav button { padding: 6px 12px; }
+.cal-wrap { display: flex; gap: 14px; align-items: flex-start; }
+.cal-grid {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.cal-wd { padding: 4px 8px; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+.cal-cell {
+  min-height: 96px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+}
+.cal-cell:hover { border-color: #2a3c62; }
+.cal-cell.weekend { background: #0d1526; }
+.cal-cell.other { opacity: .4; }
+.cal-cell.selected { border-color: var(--accent); }
+.cal-num { font-size: 12px; color: var(--muted); }
+.cal-cell.today .cal-num {
+  align-self: flex-start;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.cal-chip {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border-left: 2px solid var(--accent);
+  background: var(--panel2);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-chip.p2 { border-left-color: var(--danger); }
+.cal-chip.p0 { border-left-color: #334466; }
+.cal-chip.overdue { color: var(--danger); }
+.cal-chip.done { color: var(--muted); text-decoration: line-through; }
+.cal-more { font-size: 11px; color: var(--muted); padding-left: 6px; }
+
+.day-panel { width: 300px; flex-shrink: 0; padding: 14px; position: sticky; top: 0; }
+.day-add { margin-bottom: 10px; }
+.day-add input { width: 100%; }
+.task-list.compact .task { padding: 8px 10px; gap: 8px; }
+.task-list.compact .due { display: none; }
+@media (max-width: 1000px) {
+  .cal-wrap { flex-direction: column; align-items: stretch; }
+  .day-panel { width: auto; position: static; }
+  .cal-cell { min-height: 64px; }
+}
