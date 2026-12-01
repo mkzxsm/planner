@@ -5,9 +5,23 @@ const PRIORITIES = [
   { v: 2, label: 'Високий' },
 ];
 
+// Нагадування: за скільки хвилин до терміну (null — без нагадування)
+const REMINDERS = [
+  { v: '', label: 'Без нагадування', short: 'Без нагад.' },
+  { v: 0, label: 'В момент терміну', short: 'Вчасно' },
+  { v: 5, label: 'За 5 хвилин', short: 'За 5 хв' },
+  { v: 15, label: 'За 15 хвилин', short: 'За 15 хв' },
+  { v: 30, label: 'За 30 хвилин', short: 'За 30 хв' },
+  { v: 60, label: 'За 1 годину', short: 'За 1 год' },
+  { v: 180, label: 'За 3 години', short: 'За 3 год' },
+  { v: 1440, label: 'За 1 день', short: 'За 1 день' },
+];
+const reminderOptions = (selected, key = 'label') => REMINDERS.map(r =>
+  `<option value="${r.v}" ${String(r.v) === String(selected ?? '') ? 'selected' : ''}>${r[key]}</option>`).join('');
+
 const TaskEditor = {
   open(task, defaults = {}) {
-    const t = task || { title: '', desc: '', due: defaults.due || '', time: '', priority: 1 };
+    const t = task || { title: '', desc: '', due: defaults.due || '', time: '', priority: 1, remind: null };
     const isNew = !task;
     U.modal(`
       <h2>${isNew ? 'Нове завдання' : 'Редагувати завдання'}</h2>
@@ -17,9 +31,13 @@ const TaskEditor = {
         <label>Термін<input type="date" name="due" value="${t.due || ''}"></label>
         <label>Час<input type="time" name="time" value="${t.time || ''}"></label>
       </div>
-      <label>Пріоритет<select name="priority">
-        ${PRIORITIES.map(p => `<option value="${p.v}" ${p.v === t.priority ? 'selected' : ''}>${p.label}</option>`).join('')}
-      </select></label>
+      <div class="row">
+        <label>Пріоритет<select name="priority">
+          ${PRIORITIES.map(p => `<option value="${p.v}" ${p.v === t.priority ? 'selected' : ''}>${p.label}</option>`).join('')}
+        </select></label>
+        <label>Нагадування<select name="remind">${reminderOptions(t.remind)}</select></label>
+      </div>
+      <div class="hint" hidden></div>
       <div class="actions">
         ${isNew ? '' : '<button class="danger" data-act="del">Видалити</button>'}
         <span class="spacer"></span>
@@ -29,6 +47,16 @@ const TaskEditor = {
     (m, close) => {
       const f = name => m.querySelector(`[name="${name}"]`);
       f('title').focus();
+      const hint = m.querySelector('.hint');
+      const updateHint = () => {
+        const r = f('remind').value;
+        hint.hidden = r === '' || (f('due').value && f('time').value);
+        hint.textContent = !f('due').value
+          ? 'Щоб нагадування спрацювало, вкажіть термін.'
+          : 'Час не вказано — нагадаю відносно 9:00.';
+      };
+      ['remind', 'due', 'time'].forEach(n => f(n).addEventListener('input', updateHint));
+      updateHint();
       const save = () => {
         const data = {
           title: f('title').value.trim(),
@@ -36,6 +64,7 @@ const TaskEditor = {
           due: f('due').value || null,
           time: f('time').value || null,
           priority: Number(f('priority').value),
+          remind: f('remind').value === '' ? null : Number(f('remind').value),
         };
         if (!data.title) { f('title').focus(); return; }
         isNew ? Store.addTask(data) : Store.updateTask(task.id, data);
@@ -80,7 +109,7 @@ function taskItemHTML(t) {
         <div class="task-title">${U.esc(t.title)}</div>
         ${t.desc ? `<div class="task-desc">${U.esc(t.desc.split('\n')[0])}</div>` : ''}
       </div>
-      ${t.due ? `<span class="due ${dueCls}">${U.fmtDue(t.due)}${t.time ? ' · ' + t.time : ''}</span>` : ''}
+      ${t.due ? `<span class="due ${dueCls}">${t.remind != null && !t.done ? '<span class="bell" title="Нагадування увімкнено">🔔</span>' : ''}${U.fmtDue(t.due)}${t.time ? ' · ' + t.time : ''}</span>` : ''}
       <button class="icon" data-act="del" title="Видалити">✕</button>
     </li>`;
 }
@@ -107,6 +136,7 @@ function bindTaskList(ul) {
     ['all', 'Всі'],
   ];
   let filter = 'active';
+  let lastRemind = '';  // запам'ятовуємо останній вибір нагадування
   let query = '';
   let el;
 
@@ -143,6 +173,7 @@ function bindTaskList(ul) {
         <input name="title" placeholder="Нове завдання…" autocomplete="off">
         <input type="date" name="due" title="Термін">
         <input type="time" name="time" title="Час (необов'язково)">
+        <select name="remind" title="Нагадування">${reminderOptions(lastRemind, 'short')}</select>
         <select name="priority" title="Пріоритет">
           ${PRIORITIES.map(p => `<option value="${p.v}" ${p.v === 1 ? 'selected' : ''}>${p.label}</option>`).join('')}
         </select>
@@ -162,9 +193,10 @@ function bindTaskList(ul) {
       const title = form.title.value.trim();
       if (!title) return;
       const time = form.time.value;
-      // Час без дати ніде не показується — тоді вважаємо, що це на сьогодні
-      const due = form.due.value || (time ? U.today() : '');
-      Store.addTask({ title, due, time, priority: form.priority.value });
+      lastRemind = form.remind.value;
+      // Час чи нагадування без дати не мають сенсу — тоді вважаємо, що це на сьогодні
+      const due = form.due.value || (time || lastRemind !== '' ? U.today() : '');
+      Store.addTask({ title, due, time, priority: form.priority.value, remind: lastRemind });
       form.title.value = '';
       form.time.value = '';
       form.title.focus();

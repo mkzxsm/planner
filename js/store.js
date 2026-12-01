@@ -51,6 +51,7 @@ const Store = (() => {
         due: data.due || null,
         time: data.time || null,
         priority: Number(data.priority ?? 1),
+        remind: data.remind == null || data.remind === '' ? null : Number(data.remind),
         done: false,
         doneAt: null,
         createdAt: now(),

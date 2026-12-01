@@ -329,3 +329,9 @@ select {
   background-size: 5px 5px;
   background-repeat: no-repeat;
 }
+
+/* ---------- нагадування ---------- */
+.hint { font-size: 12px; color: var(--warn); }
+.bell { font-size: 10px; margin-right: 4px; }
+.quick-add { flex-wrap: wrap; }
+.quick-add input[name="title"] { flex: 1 1 240px; }
