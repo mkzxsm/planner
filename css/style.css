@@ -276,3 +276,43 @@ button.icon:hover { color: var(--text); }
   .day-panel { width: auto; position: static; }
   .cal-cell { min-height: 64px; }
 }
+
+/* ---------- статистика ---------- */
+.stat-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.tile { padding: 14px 16px; }
+.tile-v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile-l { color: var(--muted); font-size: 12px; }
+.stats-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 14px; }
+.donut-box { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 20px; flex-wrap: wrap; }
+.donut { width: 190px; height: 190px; }
+.donut .seg { transition: stroke-width .15s; cursor: default; }
+.donut .seg:hover { stroke-width: 22; }
+.donut-pct { fill: var(--text); font-size: 30px; font-weight: 700; text-anchor: middle; }
+.donut-sub { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+.legend { border-collapse: collapse; font-size: 13px; }
+.legend td { padding: 5px 8px; }
+.legend .num { text-align: right; font-variant-numeric: tabular-nums; }
+.legend .total td { border-top: 1px solid var(--border); color: var(--muted); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+.bars-box { padding: 18px 20px; }
+.bars { display: flex; height: 170px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bar-col:hover { background: rgba(59, 130, 246, .06); border-radius: 6px; }
+.bar-area { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--border); }
+.bar { width: 60%; max-width: 26px; min-height: 3px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.bar-col span { font-size: 11px; color: var(--muted); }
+.bar-col.today span { color: var(--accent2); font-weight: 600; }
+.tooltip {
+  position: fixed;
+  z-index: 20;
+  padding: 5px 9px;
+  background: #1b2946;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-tiles { grid-template-columns: repeat(2, 1fr); }
+}
