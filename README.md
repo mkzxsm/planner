@@ -9,26 +9,36 @@
 ./install.sh
 ```
 
-Скрипт додає Planner у меню програм і створює команду `planner`; sudo не потрібен.
-Потрібні `python-gobject`, `gtk3` та `webkit2gtk-4.1` (на Arch: `sudo pacman -S python-gobject gtk3 webkit2gtk-4.1`).
+Скрипт додає Planner у меню програм і створює команду `planner`; права адміністратора потрібні
+лише для того, щоб доставити бібліотеки, яких бракує (GTK3 і WebKitGTK 4.1). Скрипт сам визначає
+менеджер пакетів і спершу питає дозволу:
+
+| Дистрибутив | Пакети |
+|---|---|
+| Fedora | `python3-gobject gtk3 webkit2gtk4.1` |
+| Arch | `python-gobject gtk3 webkit2gtk-4.1` |
+| Debian / Ubuntu | `python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1` |
+| openSUSE | `python3-gobject-Gdk typelib-1_0-Gtk-3_0 typelib-1_0-WebKit2-4_1` |
+
+Параметри: `--no-autostart` (не додавати автозапуск), `-y` (не питати підтвердження).
+Повторний запуск `./install.sh` оновлює програму; дані не зачіпаються.
 
 Видалення: `./uninstall.sh` (дані залишаються) або `./uninstall.sh --purge` (разом з даними).
 
 Без встановлення: `./planner.py` або просто відкрийте `index.html` у браузері
-(тоді дані зберігаються в localStorage браузера).
+(тоді дані зберігаються в localStorage браузера, а нагадування не працюють).
 
 ## Робота у фоні
 
 Закриття вікна лише ховає Planner: він лишається у фоні й надсилає нагадування.
 Повністю вийти: **Ctrl+Q**. Повторний запуск `planner` знову показує вікно.
 
-Щоб нагадування працювали одразу після входу в систему, додайте в автозапуск:
+Інсталятор додає автозапуск у фоні (`~/.config/autostart/ua.planner.Planner.desktop`), тож
+у GNOME, KDE, XFCE, Cinnamon нагадування працюють одразу після входу в систему.
 
-```
-planner --background
-```
-
-(Hyprland: `hl.exec_cmd("planner --background")` у секції `hyprland.start`, або `exec-once = planner --background` у старому форматі.)
+Hyprland, Sway та інші композитори цей файл зазвичай не читають. Тоді додайте `planner --background`
+в автозапуск самого композитора (Hyprland: `hl.exec_cmd("planner --background")` у секції
+`hyprland.start`, або `exec-once = planner --background` у старому форматі).
 
 ## Дані
 

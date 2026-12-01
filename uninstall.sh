@@ -4,10 +4,15 @@ set -euo pipefail
 
 APP_ID="ua.planner.Planner"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+# Зупиняємо фоновий процес, якщо працює
+pkill -f "$DATA_HOME/planner/app/planner.py" 2>/dev/null || true
 
 rm -rf "$DATA_HOME/planner/app"
 rm -f "$HOME/.local/bin/planner" \
       "$DATA_HOME/applications/$APP_ID.desktop" \
+      "$CONFIG_HOME/autostart/$APP_ID.desktop" \
       "$DATA_HOME/icons/hicolor/scalable/apps/$APP_ID.svg"
 command -v update-desktop-database >/dev/null && update-desktop-database -q "$DATA_HOME/applications" || true
 

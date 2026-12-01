@@ -72,6 +72,7 @@ class Reminders:
         self.state = self.load_state()     # {'fired': {task_id: key}, 'snooze': {task_id: iso}}
         self.notif_to_task = {}            # id сповіщення -> id завдання
         self.task_to_notif = {}
+        self.activation_tokens = {}        # id сповіщення -> токен xdg-activation (Wayland)
         try:
             self.bus = Gio.DBusProxy.new_for_bus_sync(
                 Gio.BusType.SESSION, Gio.DBusProxyFlags.NONE, None,
@@ -180,10 +181,16 @@ class Reminders:
             self.bus.call('CloseNotification', GLib.Variant('(u)', (nid,)), Gio.DBusCallFlags.NONE, -1, None, None)
 
     def on_signal(self, _proxy, _sender, signal, params):
+        if signal == 'ActivationToken':
+            # Надходить перед ActionInvoked; без нього GNOME на Wayland не дасть вікну вийти наперед
+            nid, token = params.unpack()
+            self.activation_tokens[nid] = token
+            return
         if signal == 'NotificationClosed':
             nid = params.unpack()[0]
             tid = self.notif_to_task.pop(nid, None)
             self.task_to_notif.pop(tid, None)
+            self.activation_tokens.pop(nid, None)
             return
         if signal != 'ActionInvoked':
             return
@@ -197,7 +204,7 @@ class Reminders:
             self.state['snooze'][tid] = (datetime.now() + timedelta(minutes=SNOOZE_MIN)).isoformat(timespec='seconds')
             self.save_state()
         else:  # 'default' — клік по сповіщенню
-            self.app.show_window()
+            self.app.show_window(self.activation_tokens.pop(nid, None))
             self.app.run_js(f"location.hash = 'tasks'; TaskEditor.open(Store.get().tasks.find(t => t.id === {json.dumps(tid)}))")
         self.close_notification(tid)
 
@@ -317,8 +324,10 @@ class PlannerApp(Gtk.Application):
         if not self.window:
             self.window = PlannerWindow(self)
 
-    def show_window(self):
+    def show_window(self, activation_token=None):
         self.ensure_window()
+        if activation_token:
+            self.window.set_startup_id(activation_token)
         self.window.show()
         self.window.present()
 
