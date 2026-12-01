@@ -133,3 +133,52 @@ button.icon:hover { color: var(--text); }
   nav { flex-direction: row; flex: 1; justify-content: space-around; }
   main { padding: 16px; }
 }
+
+/* ---------- завдання ---------- */
+.quick-add { display: flex; gap: 8px; padding: 10px; margin-bottom: 14px; }
+.quick-add input[name="title"] { flex: 1; min-width: 0; }
+.toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.chip {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+.chip small { opacity: .7; margin-left: 2px; }
+.chip.active { background: var(--panel2); border-color: var(--accent); color: var(--text); }
+.search { width: 200px; }
+
+.task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 8px;
+}
+.task:hover { border-color: #2a3c62; }
+.task.p2 { border-left-color: var(--danger); }
+.task.p1 { border-left-color: var(--accent); }
+.task.p0 { border-left-color: #334466; }
+.task .check {
+  width: 20px; height: 20px; flex-shrink: 0; padding: 0;
+  border: 2px solid var(--muted); border-radius: 50%; background: transparent;
+}
+.task .check:hover { border-color: var(--ok); }
+.task.done .check { background: var(--ok); border-color: var(--ok); }
+.task.done .check::after { content: "✓"; color: #04120a; font-size: 12px; font-weight: 700; display: block; line-height: 16px; }
+.task-body { flex: 1; min-width: 0; cursor: pointer; }
+.task-title { overflow-wrap: anywhere; }
+.task-desc { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task.done .task-title { color: var(--muted); text-decoration: line-through; }
+.due { flex-shrink: 0; font-size: 12px; color: var(--muted); padding: 2px 8px; border-radius: 6px; background: var(--bg2); }
+.due.today { color: var(--accent2); }
+.due.overdue { color: var(--danger); }
+.task .icon { opacity: 0; }
+.task:hover .icon { opacity: 1; }
