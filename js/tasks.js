@@ -110,10 +110,10 @@ function bindTaskList(ul) {
   let query = '';
   let el;
 
-  function matches(t) {
+  function matches(t, f = filter, q = query) {
     const today = U.today();
-    if (query && !(t.title + ' ' + t.desc).toLowerCase().includes(query)) return false;
-    switch (filter) {
+    if (q && !(t.title + ' ' + t.desc).toLowerCase().includes(q)) return false;
+    switch (f) {
       case 'active': return !t.done;
       case 'today': return !t.done && !!t.due && t.due <= today;
       case 'week': return !t.done && !!t.due && t.due <= U.addDays(today, 7);
@@ -127,13 +127,9 @@ function bindTaskList(ul) {
     const tasks = Store.get().tasks;
     el.querySelectorAll('.chip').forEach(c => {
       c.classList.toggle('active', c.dataset.f === filter);
-      const prev = filter;
-      filter = c.dataset.f;
-      const q = query; query = '';
-      c.querySelector('small').textContent = tasks.filter(matches).length;
-      filter = prev; query = q;
+      c.querySelector('small').textContent = tasks.filter(t => matches(t, c.dataset.f, '')).length;
     });
-    const list = tasks.filter(matches).sort(taskSort);
+    const list = tasks.filter(t => matches(t)).sort(taskSort);
     el.querySelector('.task-list').innerHTML = list.length
       ? list.map(taskItemHTML).join('')
       : `<li class="empty">${query ? 'Нічого не знайдено' : 'Завдань немає'}</li>`;

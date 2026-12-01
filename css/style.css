@@ -182,3 +182,30 @@ button.icon:hover { color: var(--text); }
 .due.overdue { color: var(--danger); }
 .task .icon { opacity: 0; }
 .task:hover .icon { opacity: 1; }
+
+/* ---------- нотатки ---------- */
+.notes { display: flex; gap: 14px; height: calc(100vh - 110px); min-height: 360px; }
+.notes-list { width: 280px; flex-shrink: 0; display: flex; flex-direction: column; overflow: hidden; }
+.nl-head { display: flex; gap: 6px; padding: 10px; border-bottom: 1px solid var(--border); }
+.nl-head input { flex: 1; min-width: 0; }
+.nl-head button { padding: 6px 12px; font-size: 16px; line-height: 1; }
+.nl-items { list-style: none; margin: 0; padding: 6px; overflow: auto; flex: 1; }
+.nl-items li[data-id] { padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.nl-items li[data-id]:hover { background: var(--panel2); }
+.nl-items li.active { background: var(--panel2); box-shadow: inset 3px 0 0 var(--accent); }
+.nl-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nl-title .pin { font-size: 11px; margin-right: 4px; }
+.nl-preview { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nl-date { color: #55658a; font-size: 11px; margin-top: 2px; }
+.note-editor { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 14px; gap: 10px; }
+.note-editor > .empty { margin: auto; }
+.ne-title { font-size: 18px; font-weight: 600; background: transparent; border-color: transparent; }
+.ne-body { flex: 1; resize: none; background: transparent; border-color: transparent; line-height: 1.6; }
+.ne-title:focus, .ne-body:focus { border-color: var(--border); }
+.ne-foot { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+.ne-foot button { padding: 5px 10px; font-size: 12px; }
+@media (max-width: 720px) {
+  .notes { flex-direction: column; height: auto; }
+  .notes-list { width: auto; max-height: 240px; }
+  .note-editor { min-height: 360px; }
+}
