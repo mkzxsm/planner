@@ -140,8 +140,9 @@ function bindTaskList(ul) {
     el.innerHTML = `
       <h1>Завдання</h1>
       <form class="quick-add card">
-        <input name="title" placeholder="Що потрібно зробити?  (Enter — додати)" autocomplete="off">
+        <input name="title" placeholder="Нове завдання…" autocomplete="off">
         <input type="date" name="due" title="Термін">
+        <input type="time" name="time" title="Час (необов'язково)">
         <select name="priority" title="Пріоритет">
           ${PRIORITIES.map(p => `<option value="${p.v}" ${p.v === 1 ? 'selected' : ''}>${p.label}</option>`).join('')}
         </select>
@@ -160,8 +161,12 @@ function bindTaskList(ul) {
       e.preventDefault();
       const title = form.title.value.trim();
       if (!title) return;
-      Store.addTask({ title, due: form.due.value, priority: form.priority.value });
+      const time = form.time.value;
+      // Час без дати ніде не показується — тоді вважаємо, що це на сьогодні
+      const due = form.due.value || (time ? U.today() : '');
+      Store.addTask({ title, due, time, priority: form.priority.value });
       form.title.value = '';
+      form.time.value = '';
       form.title.focus();
     });
     el.querySelector('.chips').addEventListener('click', e => {
