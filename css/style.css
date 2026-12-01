@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  --bg: #070b14;
+  --bg2: #0b1120;
+  --panel: #0f182b;
+  --panel2: #142039;
+  --border: #1c2a47;
+  --text: #dbe5f5;
+  --muted: #7d8db0;
+  --accent: #3b82f6;
+  --accent2: #60a5fa;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+  width: 210px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+}
+.brand { font-size: 18px; font-weight: 700; padding: 4px 12px 20px; }
+.brand-mark { color: var(--accent); }
+nav { display: flex; flex-direction: column; gap: 2px; }
+nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+}
+nav a:hover { background: var(--panel); color: var(--text); }
+nav a.active { background: var(--panel2); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
+.badge {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+.badge:empty { display: none; }
+.sidebar-foot { margin-top: auto; display: flex; gap: 6px; }
+.sidebar-foot button { flex: 1; padding: 6px; font-size: 12px; }
+
+/* ---------- main ---------- */
+main { flex: 1; min-width: 0; overflow: auto; padding: 24px 32px; }
+h1 { margin: 0 0 18px; font-size: 22px; font-weight: 600; }
+h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.muted { color: var(--muted); }
+
+/* ---------- controls ---------- */
+input, textarea, select, button { font: inherit; color: inherit; }
+input, textarea, select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+textarea { resize: vertical; }
+button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button.ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+button.ghost:hover { color: var(--text); border-color: var(--accent); }
+button.danger { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+button.icon { background: transparent; padding: 4px 8px; color: var(--muted); }
+button.icon:hover { color: var(--text); }
+
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+
+/* ---------- modal ---------- */
+.modal-back {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 5, 12, .7);
+}
+.modal {
+  width: min(460px, calc(100vw - 32px));
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+.modal label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.modal .row { display: flex; gap: 10px; }
+.modal .row > * { flex: 1; }
+.modal .actions { display: flex; gap: 8px; margin-top: 6px; }
+.modal .actions .spacer { flex: 1; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (max-width: 720px) {
+  body { flex-direction: column-reverse; }
+  .sidebar { width: auto; flex-direction: row; padding: 6px; border-right: 0; border-top: 1px solid var(--border); }
+  .brand, .sidebar-foot { display: none; }
+  nav { flex-direction: row; flex: 1; justify-content: space-around; }
+  main { padding: 16px; }
+}
