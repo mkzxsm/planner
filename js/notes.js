@@ -85,7 +85,7 @@
         <div class="note-editor card"></div>
       </div>`;
 
-    el.addEventListener('click', e => {
+    el.querySelector('.notes').addEventListener('click', e => {
       const act = e.target.closest('[data-act]')?.dataset.act;
       if (act === 'new') createNote();
       if (act === 'pin') { const n = selected(); Store.updateNote(n.id, { pinned: !n.pinned }); renderEditor(); }
