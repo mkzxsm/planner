@@ -136,6 +136,8 @@ button.icon:hover { color: var(--text); }
 
 /* ---------- завдання ---------- */
 .quick-add { display: flex; gap: 8px; padding: 10px; margin-bottom: 14px; }
+.qa-field { display: contents; }
+.qa-field span { display: none; }
 .quick-add input[name="title"] { flex: 1; min-width: 0; }
 .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
@@ -417,8 +419,9 @@ button:disabled { opacity: .6; cursor: default; }
   /* завдання */
   .quick-add { gap: 6px; }
   .quick-add input[name="title"] { flex: 1 1 100%; }
-  .quick-add input[type="date"] { flex: 1 1 40%; }
-  .quick-add input[type="time"] { flex: 1 1 25%; }
+  .qa-field { position: relative; display: flex; flex: 1 1 30%; min-width: 0; }
+  .qa-field input { width: 100%; min-width: 0; padding-top: 18px; padding-bottom: 4px; }
+  .qa-field span { display: block; position: absolute; left: 11px; top: 4px; font-size: 10px; color: var(--muted); pointer-events: none; }
   .quick-add select { flex: 1 1 30%; }
   .quick-add button { flex: 1 1 100%; }
   .toolbar { gap: 8px; }

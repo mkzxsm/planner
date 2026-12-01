@@ -94,6 +94,8 @@
     if (act === 'disable' && confirm('Вимкнути синхронізацію на цьому пристрої? Дані на ньому залишаться, але перестануть оновлюватися з інших пристроїв.')) {
       Sync.disable(); showCode = false; renderSync();
     }
+    if (act === 'notif-ask') { await window.PlannerMobile.askNotifications(); renderNotifications(); }
+    if (act === 'notif-settings') window.PlannerMobile.openNotificationSettings();
     if (act === 'export') document.getElementById('btn-export').click();
     if (act === 'import') document.getElementById('btn-import').click();
   }
@@ -130,6 +132,10 @@
           </label>
         </details>
       </section>
+      <section class="card settings-section notif-section" hidden>
+        <h2>Нагадування</h2>
+        <div class="notif-body"></div>
+      </section>
       <section class="card settings-section">
         <h2>Дані</h2>
         <p class="muted">Резервна копія всіх завдань і нотаток у файлі.</p>
@@ -150,6 +156,26 @@
       if (Sync.enabled() && box) { const [cls, text] = statusText(Sync.status()); box.className = `sync-status ${cls}`; box.textContent = text; }
     });
     renderSync();
+    renderNotifications();
+  }
+
+  // Лише на Android: показуємо, якщо сповіщення вимкнені
+  async function renderNotifications() {
+    if (!window.PlannerMobile) return;
+    const sec = el.querySelector('.notif-section');
+    const st = await window.PlannerMobile.notificationStatus();
+    if (!sec.isConnected) return;
+    sec.hidden = false;
+    const body = sec.querySelector('.notif-body');
+    if (st === 'granted') {
+      body.innerHTML = '<div class="sync-status ok">Сповіщення увімкнені — нагадування приходитимуть вчасно, навіть коли програма закрита.</div>';
+    } else if (st === 'denied') {
+      body.innerHTML = `<div class="sync-status err">Сповіщення вимкнені, тож нагадування не приходитимуть.</div>
+        <button data-act="notif-settings">Відкрити налаштування сповіщень</button>`;
+    } else {
+      body.innerHTML = `<p class="muted">Щоб отримувати нагадування, дозвольте програмі показувати сповіщення.</p>
+        <button data-act="notif-ask">Дозволити сповіщення</button>`;
+    }
   }
 
   // Дані змінились (зокрема після синхронізації) — тут нічого перемальовувати не треба

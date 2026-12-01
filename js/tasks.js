@@ -46,7 +46,8 @@ const TaskEditor = {
       </div>`,
     (m, close) => {
       const f = name => m.querySelector(`[name="${name}"]`);
-      f('title').focus();
+      // На телефоні не відкриваємо клавіатуру, коли завдання лише переглядають
+      if (isNew || !matchMedia('(hover: none)').matches) f('title').focus();
       const hint = m.querySelector('.hint');
       const updateHint = () => {
         const r = f('remind').value;
@@ -171,8 +172,8 @@ function bindTaskList(ul) {
       <h1>Завдання</h1>
       <form class="quick-add card">
         <input name="title" placeholder="Нове завдання…" autocomplete="off">
-        <input type="date" name="due" title="Термін">
-        <input type="time" name="time" title="Час (необов'язково)">
+        <label class="qa-field"><span>Дата</span><input type="date" name="due" title="Термін"></label>
+        <label class="qa-field"><span>Час</span><input type="time" name="time" title="Час (необов'язково)"></label>
         <select name="remind" title="Нагадування">${reminderOptions(lastRemind, 'short')}</select>
         <select name="priority" title="Пріоритет">
           ${PRIORITIES.map(p => `<option value="${p.v}" ${p.v === 1 ? 'selected' : ''}>${p.label}</option>`).join('')}
@@ -211,7 +212,7 @@ function bindTaskList(ul) {
     });
     bindTaskList(el.querySelector('.task-list'));
     refresh();
-    form.title.focus();
+    if (!matchMedia('(hover: none)').matches) form.title.focus();  // на телефоні не відкриваємо клавіатуру даремно
   }
 
   Views.tasks = { title: 'Завдання', render, refresh };

@@ -7,6 +7,7 @@
   document.documentElement.classList.add('native');
   const LN = Cap.registerPlugin('LocalNotifications');
   const AppPlugin = Cap.registerPlugin('App');
+  const PlannerSystem = Cap.registerPlugin('PlannerSystem');
 
   const DEFAULT_TIME = '09:00';   // як і на ПК: без часу — від 9:00 дня терміну
   const SNOOZE_MIN = 10;
@@ -111,14 +112,36 @@
     }
   }
 
-  // Дозвіл на сповіщення питаємо, коли вперше з'являється завдання з нагадуванням
-  async function ensurePermission() {
-    if (!Store.get().tasks.some(t => t.remind != null && !t.done)) return;
-    try {
-      const p = await LN.checkPermissions();
-      if (p.display === 'prompt' || p.display === 'prompt-with-rationale') await LN.requestPermissions();
-    } catch { /* старі версії Android — дозвіл не потрібен */ }
+  // Дозвіл на сповіщення питаємо, коли вперше з'являється завдання з нагадуванням.
+  // Без дозволу Android не дає запланувати нагадування, тож після «Дозволити» плануємо заново.
+  let asking = null;
+  let askedThisRun = false;
+  function ensurePermission() {
+    if (asking || askedThisRun) return asking;
+    if (!Store.get().tasks.some(t => t.remind != null && !t.done)) return null;
+    asking = (async () => {
+      try {
+        let p = await LN.checkPermissions();
+        if (p.display === 'prompt' || p.display === 'prompt-with-rationale') {
+          askedThisRun = true;
+          p = await LN.requestPermissions();
+        }
+        if (p.display === 'granted') await reschedule();
+      } catch { /* старі версії Android — окремий дозвіл не потрібен */ }
+      finally { asking = null; }
+    })();
+    return asking;
   }
+
+  async function notificationStatus() {
+    try { return (await LN.checkPermissions()).display; } catch { return 'granted'; }
+  }
+  async function askNotifications() {
+    askedThisRun = false;
+    await ensurePermission();
+    return notificationStatus();
+  }
+  window.PlannerMobile = { notificationStatus, askNotifications, openNotificationSettings: () => PlannerSystem.openNotificationSettings() };
 
   Store.subscribe(() => { scheduleSoon(); ensurePermission(); });
   setupNotifications();
@@ -134,5 +157,9 @@
   });
 
   // Повернулись у програму — синхронізуємось і переплановуємо нагадування
-  AppPlugin.addListener('resume', () => { scheduleSoon(); if (window.Sync?.enabled()) Sync.syncNow(); });
+  AppPlugin.addListener('resume', () => {
+    scheduleSoon();
+    if (window.Sync?.enabled()) Sync.syncNow();
+    if (location.hash === '#settings') Views.settings?.render(document.getElementById('view'));
+  });
 })();
