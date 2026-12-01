@@ -1,0 +1,12 @@
+{
+  "name": "planner-sync",
+  "private": true,
+  "description": "Сервер синхронізації Planner (Cloudflare Worker)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

@@ -1,0 +1,13 @@
+# Сервер синхронізації Planner (Cloudflare Workers, безкоштовний тариф).
+# Розгортання:  npx wrangler login && npx wrangler deploy
+name = "planner-sync"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+[[durable_objects.bindings]]
+name = "SYNC"
+class_name = "SyncGroup"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SyncGroup"]

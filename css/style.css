@@ -335,3 +335,50 @@ select {
 .bell { font-size: 10px; margin-right: 4px; }
 .quick-add { flex-wrap: wrap; }
 .quick-add input[name="title"] { flex: 1 1 240px; }
+
+/* ---------- іконки меню ---------- */
+nav a { justify-content: flex-start; gap: 10px; }
+nav a .badge { margin-left: auto; }
+.ico { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- індикатор синхронізації ---------- */
+.sync-indicator {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 8px;
+  color: var(--muted); font-size: 12px; text-decoration: none;
+}
+.sync-indicator[hidden] { display: none; }
+.sync-indicator:hover { background: var(--panel); }
+.sync-indicator::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.sync-indicator.ok::before { background: var(--ok); }
+.sync-indicator.syncing::before { background: var(--accent); animation: pulse 1s infinite alternate; }
+.sync-indicator.offline::before { background: var(--warn); }
+.sync-indicator.error::before { background: var(--danger); }
+@keyframes pulse { to { opacity: .3; } }
+
+/* ---------- налаштування ---------- */
+.settings-section { padding: 18px 20px; margin-bottom: 14px; max-width: 760px; }
+.settings-section p { margin: 0 0 12px; }
+.settings-section h3 { margin: 0 0 6px; font-size: 14px; }
+.sync-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice { padding: 14px; background: var(--bg2); }
+.join { display: flex; gap: 8px; flex-wrap: wrap; }
+.join input { flex: 1 1 200px; font-family: ui-monospace, monospace; letter-spacing: .5px; }
+.code-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.sync-code {
+  flex: 1 1 260px; padding: 10px 12px;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  font: 600 16px/1.3 ui-monospace, monospace; letter-spacing: 1px; user-select: all;
+}
+.hint-muted { font-size: 12px; color: var(--muted); }
+.sync-status { margin: 10px 0; font-size: 13px; color: var(--muted); }
+.sync-status:empty { display: none; }
+.sync-status.ok { color: var(--ok); }
+.sync-status.warn { color: var(--warn); }
+.sync-status.err { color: var(--danger); }
+.row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button:disabled { opacity: .6; cursor: default; }
+.advanced { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.advanced summary { cursor: pointer; }
+.advanced label { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+@media (max-width: 720px) { .sync-choice { grid-template-columns: 1fr; } }

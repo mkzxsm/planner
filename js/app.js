@@ -29,6 +29,18 @@
     updateBadge();
   });
 
+  // ----- індикатор синхронізації в бічній панелі -----
+  const syncEl = document.getElementById('sync-indicator');
+  function updateSyncIndicator(s) {
+    syncEl.hidden = s.state === 'off';
+    const labels = { syncing: 'Синхронізація…', ok: 'Синхронізовано', offline: 'Офлайн', error: 'Помилка синхронізації' };
+    syncEl.className = `sidebar-foot sync-indicator ${s.state}`;
+    syncEl.textContent = labels[s.state] || '';
+    syncEl.title = s.error || '';
+  }
+  Sync.onStatus(updateSyncIndicator);
+  updateSyncIndicator(Sync.status());
+
   // ----- експорт / імпорт -----
   document.getElementById('btn-export').onclick = () =>
     U.download(`planner-${U.today()}.json`, Store.exportJSON());
@@ -54,7 +66,7 @@
     if (U.today() !== lastDay) { lastDay = U.today(); route(); updateBadge(); }
   }, 60_000);
 
-  // Alt+1…4 — швидке перемикання розділів
+  // Alt+1…5 — швидке перемикання розділів
   document.addEventListener('keydown', e => {
     if (!e.altKey || e.ctrlKey || e.metaKey) return;
     const link = document.querySelectorAll('nav a')[Number(e.key) - 1];
