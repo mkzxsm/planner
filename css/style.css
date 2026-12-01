@@ -382,3 +382,84 @@ button:disabled { opacity: .6; cursor: default; }
 .advanced summary { cursor: pointer; }
 .advanced label { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 @media (max-width: 720px) { .sync-choice { grid-template-columns: 1fr; } }
+
+/* ---------- сенсорні екрани: без наведення кнопки мають бути видимі ---------- */
+@media (hover: none) {
+  .task .icon { opacity: .6; }
+}
+
+/* ---------- телефон ---------- */
+.ne-back { display: none; }
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  .sidebar {
+    padding: 4px 4px calc(4px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    background: var(--bg2);
+  }
+  .sync-indicator { display: none !important; }
+  nav { gap: 0; }
+  nav a {
+    position: relative;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 10px;
+    border-radius: 10px;
+  }
+  nav a.active { box-shadow: none; color: var(--accent2); background: transparent; }
+  nav a .ico { width: 22px; height: 22px; }
+  nav a .badge { position: absolute; top: 2px; left: 50%; margin-left: 6px; font-size: 10px; min-width: 16px; padding: 0 4px; }
+  main { padding: 14px 14px 20px; padding-top: calc(14px + var(--safe-area-inset-top, 0px)); }
+  h1 { font-size: 20px; margin-bottom: 12px; }
+
+  /* завдання */
+  .quick-add { gap: 6px; }
+  .quick-add input[name="title"] { flex: 1 1 100%; }
+  .quick-add input[type="date"] { flex: 1 1 40%; }
+  .quick-add input[type="time"] { flex: 1 1 25%; }
+  .quick-add select { flex: 1 1 30%; }
+  .quick-add button { flex: 1 1 100%; }
+  .toolbar { gap: 8px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; }
+  .search { width: 100%; }
+  .task { padding: 12px; }
+  .task .check { width: 24px; height: 24px; }
+  .task.done .check::after { line-height: 20px; font-size: 14px; }
+
+  /* нотатки: або список, або редактор */
+  .notes { height: calc(100vh - 150px); }
+  .notes-list { width: auto; max-height: none; flex: 1; }
+  .notes.editing .notes-list { display: none; }
+  .notes:not(.editing) .note-editor { display: none; }
+  .note-editor { min-height: 0; }
+  .ne-back { display: inline-block; white-space: nowrap; }
+  .ne-foot .ne-stamp { display: none; }
+
+  /* календар: крапки замість підписів */
+  .cal-grid { gap: 2px; }
+  .cal-cell { min-height: 46px; padding: 4px; flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 3px; border-radius: 6px; }
+  .cal-num { width: 100%; text-align: center; }
+  .cal-cell.today .cal-num { align-self: auto; width: auto; margin: 0 auto; }
+  .cal-chip { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); font-size: 0; }
+  .cal-chip.p2 { background: var(--danger); }
+  .cal-chip.p0 { background: #4a5f8a; }
+  .cal-chip.done { background: var(--muted); opacity: .5; }
+  .cal-cell .cal-chip:first-of-type { margin-left: auto; }
+  .cal-cell .cal-chip:last-of-type { margin-right: auto; }
+  .cal-more { display: none; }
+  .cal-wd { text-align: center; padding: 4px 0; font-size: 11px; }
+  .cal-head .cal-nav button { padding: 6px 10px; }
+
+  /* статистика */
+  .stat-tiles { gap: 8px; }
+  .tile { padding: 10px 12px; }
+  .tile-v { font-size: 22px; }
+
+  /* модальні вікна — знизу на всю ширину */
+  .modal-back { place-items: end center; }
+  .modal { width: 100vw; border-radius: 16px 16px 0 0; padding-bottom: calc(20px + var(--safe-area-inset-bottom, 0px)); max-height: 90vh; overflow: auto; }
+}

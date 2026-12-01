@@ -1,0 +1,16 @@
+{
+  "appId": "ua.planner.app",
+  "appName": "Planner",
+  "webDir": "www",
+  "backgroundColor": "#070b14",
+  "android": {
+    "backgroundColor": "#070b14"
+  },
+  "plugins": {
+    "SystemBars": { "style": "DARK" },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_planner",
+      "iconColor": "#3b82f6"
+    }
+  }
+}

@@ -5,6 +5,7 @@
   let query = '';
 
   const notes = () => Store.get().notes;
+  const isPhone = () => matchMedia('(max-width: 720px)').matches;
   const selected = () => notes().find(n => n.id === selectedId);
 
   function sorted() {
@@ -29,6 +30,7 @@
   function renderEditor() {
     const ed = el.querySelector('.note-editor');
     const n = selected();
+    el.querySelector('.notes').classList.toggle('editing', !!n);
     if (!n) {
       ed.innerHTML = `<div class="empty">Оберіть нотатку або створіть нову<br><br>
         <button data-act="new">+ Нова нотатка</button></div>`;
@@ -38,6 +40,7 @@
       <input class="ne-title" placeholder="Назва" value="${U.esc(n.title)}">
       <textarea class="ne-body" placeholder="Пишіть тут…">${U.esc(n.body)}</textarea>
       <div class="ne-foot">
+        <button class="ghost ne-back" data-act="back">← Нотатки</button>
         <span class="muted ne-stamp">Змінено ${U.fmtStamp(n.updatedAt)}</span>
         <span style="flex:1"></span>
         <button class="ghost" data-act="pin">${n.pinned ? 'Відкріпити' : 'Закріпити'}</button>
@@ -72,7 +75,7 @@
   function render(root) {
     el = root;
     if (selectedId && !selected()) selectedId = null;
-    if (!selectedId) selectedId = sorted()[0]?.id ?? null;
+    if (!selectedId && !isPhone()) selectedId = sorted()[0]?.id ?? null;
     el.innerHTML = `
       <h1>Нотатки</h1>
       <div class="notes">
@@ -89,6 +92,7 @@
     el.querySelector('.notes').addEventListener('click', e => {
       const act = e.target.closest('[data-act]')?.dataset.act;
       if (act === 'new') createNote();
+      if (act === 'back') { selectedId = null; renderList(); renderEditor(); }
       if (act === 'pin') { const n = selected(); Store.updateNote(n.id, { pinned: !n.pinned }); renderEditor(); }
       if (act === 'del' && confirm('Видалити нотатку?')) Store.removeNote(selectedId);
       const li = e.target.closest('.nl-items li[data-id]');
