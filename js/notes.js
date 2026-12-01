@@ -72,6 +72,7 @@
   function render(root) {
     el = root;
     if (selectedId && !selected()) selectedId = null;
+    if (!selectedId) selectedId = sorted()[0]?.id ?? null;
     el.innerHTML = `
       <h1>Нотатки</h1>
       <div class="notes">

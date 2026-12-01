@@ -316,3 +316,16 @@ button.icon:hover { color: var(--text); }
   .stats-grid { grid-template-columns: 1fr; }
   .stat-tiles { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- дрібні правки ---------- */
+.cal-head { gap: 16px; flex-wrap: wrap; }
+.cal-head .chips { flex: 0 0 auto; }
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}

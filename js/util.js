@@ -1,3 +1,7 @@
+// Кожен розділ реєструє себе у Views: { title, render(el), refresh() }
+// render — будує розділ, refresh — оновлює його після зміни даних.
+const Views = {};
+
 const U = {
   MONTHS_GEN: ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
     'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'],
@@ -54,6 +58,10 @@ const U = {
   },
 
   download(filename, text) {
+    if (Store.bridge) {
+      Store.bridge.postMessage(JSON.stringify({ type: 'export', name: filename, data: text }));
+      return;
+    }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
     a.download = filename;

@@ -1,6 +1,8 @@
-// Усі дані зберігаються в localStorage браузера.
+// У програмі (planner.py) дані пишуться у файл через міст WebKit,
+// у звичайному браузері — у localStorage.
 const Store = (() => {
   const KEY = 'planner.v1';
+  const bridge = window.webkit?.messageHandlers?.planner;
   const listeners = new Set();
   let state = load();
 
@@ -9,6 +11,7 @@ const Store = (() => {
   function valid(s) { return s && Array.isArray(s.tasks) && Array.isArray(s.notes); }
 
   function load() {
+    if (bridge) return valid(window.__PLANNER_FILE__) ? window.__PLANNER_FILE__ : empty();
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
       if (valid(s)) return s;
@@ -19,7 +22,9 @@ const Store = (() => {
   function emit() { listeners.forEach(fn => fn(state)); }
 
   function save() {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    const text = JSON.stringify(state);
+    if (bridge) bridge.postMessage(JSON.stringify({ type: 'save', data: text }));
+    else localStorage.setItem(KEY, text);
     emit();
   }
 
@@ -33,6 +38,7 @@ const Store = (() => {
   const findIdx = (list, id) => list.findIndex(x => x.id === id);
 
   return {
+    bridge,
     get: () => state,
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
 

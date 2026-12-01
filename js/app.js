@@ -1,7 +1,3 @@
-// Кожен розділ реєструє себе у Views: { title, render(el), refresh() }
-// render — будує розділ, refresh — оновлює його після зміни даних.
-const Views = window.Views || (window.Views = {});
-
 (() => {
   const viewEl = document.getElementById('view');
   let current = null;
@@ -57,6 +53,13 @@ const Views = window.Views || (window.Views = {});
   setInterval(() => {
     if (U.today() !== lastDay) { lastDay = U.today(); route(); updateBadge(); }
   }, 60_000);
+
+  // Alt+1…4 — швидке перемикання розділів
+  document.addEventListener('keydown', e => {
+    if (!e.altKey || e.ctrlKey || e.metaKey) return;
+    const link = document.querySelectorAll('nav a')[Number(e.key) - 1];
+    if (link) { e.preventDefault(); location.hash = link.dataset.view; }
+  });
 
   window.addEventListener('hashchange', route);
   route();
